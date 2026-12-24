@@ -70,3 +70,19 @@ class BookCollection:
     def find_by_author(self, author: str) -> List[Book]:
         """Find all books by a given author."""
         return [b for b in self.books if b.author.lower() == author.lower()]
+
+    def search_books(
+        self, query: str = "", read_status: Optional[bool] = None
+    ) -> List[Book]:
+        """Find books by a partial title or author match and optional read status."""
+        normalized_query = query.strip().casefold()
+        return [
+            book
+            for book in self.books
+            if (
+                not normalized_query
+                or normalized_query in book.title.casefold()
+                or normalized_query in book.author.casefold()
+            )
+            and (read_status is None or book.read is read_status)
+        ]

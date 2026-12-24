@@ -25,7 +25,7 @@ It can add, remove, and list books. Also mark them as read.
 
 ---
 
-## Running the App
+## Running the CLI
 
 ```bash
 python book_app.py list
@@ -34,6 +34,19 @@ python book_app.py find
 python book_app.py remove
 python book_app.py help
 ```
+
+## Running the Streamlit App
+
+Install Streamlit and start the web app from this directory:
+
+```bash
+python -m pip install streamlit
+streamlit run streamlit_app.py
+```
+
+The Streamlit app uses the same `data.json` file as the CLI. It supports adding,
+removing, and marking books as read, along with partial title/author search and
+a read-status filter. The CLI remains available through `book_app.py`.
 
 ## Running Tests
 
